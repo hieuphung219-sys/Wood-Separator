@@ -35,9 +35,9 @@ def draw_rotated_rectangles(mask_path, color_img_path, output_path):
     cv2.imwrite(output_path, color_img)
 
 if __name__ == "__main__":
-    mask_dir = "output/5_separated_planks_output"
+    mask_dir = "output/4_separated_planks_output"
     color_dir = "data"
-    output_dir = "output/6_rotated_rects_output"
+    output_dir = "output/5_rotated_rects_output"
     os.makedirs(output_dir, exist_ok=True)
     
     image_paths = glob.glob(os.path.join(mask_dir, '**', '*.bmp'), recursive=True)

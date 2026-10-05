@@ -7,7 +7,7 @@ Dự án này là một hệ thống (pipeline) xử lý ảnh tự động nh�
 - `src/`: Chứa mã nguồn Python cho các bước xử lý ảnh.
 - `data/`: Thư mục lưu trữ ảnh đầu vào. (Đã được cấu hình bỏ qua trên Git để tối ưu dung lượng)
 - `output/`: Thư mục chứa các hình ảnh kết quả qua từng công đoạn xử lý.
-- `Bao_cao/`: Tài liệu và báo cáo liên quan đến dự án. (Không đẩy lên Git)
+- `reports/`: Tài liệu và báo cáo liên quan đến dự án. (Không đẩy lên Git)
 
 ## Các bước xử lý (Pipeline)
 

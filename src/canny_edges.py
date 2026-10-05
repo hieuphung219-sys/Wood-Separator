@@ -3,13 +3,14 @@ import numpy as np
 import os
 import glob
 
-def apply_canny_with_mask(gray_path, mask_path, output_path):
-    """Tìm biên Canny và dùng mask HSV để chỉ giữ lại vết nứt bên trong gỗ."""
-    if not os.path.exists(gray_path) or not os.path.exists(mask_path):
-        print("Lỗi: Thiếu file đầu vào (Ảnh mờ hoặc Mask).")
+def apply_canny_with_mask(orig_path, mask_path, output_path):
+    """Tìm biên Canny trên ảnh gốc và dùng mask HSV để chỉ giữ lại vết nứt bên trong gỗ."""
+    if not os.path.exists(orig_path) or not os.path.exists(mask_path):
+        print("Lỗi: Thiếu file đầu vào (Ảnh gốc hoặc Mask).")
         return
 
-    gray = cv2.imread(gray_path, cv2.IMREAD_GRAYSCALE)
+    orig = cv2.imread(orig_path)
+    gray = cv2.cvtColor(orig, cv2.COLOR_BGR2GRAY)
     mask = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE)
     if gray is None or mask is None:
         print("Lỗi: Không thể đọc ảnh.")
@@ -27,21 +28,21 @@ def apply_canny_with_mask(gray_path, mask_path, output_path):
     cv2.imwrite(output_path, masked_edges)
 
 if __name__ == "__main__":
-    gray_dir = 'output/1_gaussian_blur_output'
+    orig_dir = 'data'
     mask_dir = 'output/2_hsv_mask_output'
     output_dir = 'output/3_canny_output'
     os.makedirs(output_dir, exist_ok=True)
     
-    image_paths = glob.glob(os.path.join(gray_dir, '**', '*.bmp'), recursive=True)
+    image_paths = glob.glob(os.path.join(orig_dir, '**', '*.bmp'), recursive=True)
     
     if not image_paths:
-        print(f"Cảnh báo: Không có file .bmp trong '{gray_dir}'")
+        print(f"Cảnh báo: Không có file .bmp trong '{orig_dir}'")
     else:
         print(f"Đang xử lý {len(image_paths)} ảnh (Canny Edges)...")
-        for gray_path in image_paths:
-            filename = os.path.relpath(gray_path, gray_dir)
+        for orig_path in image_paths:
+            filename = os.path.relpath(orig_path, orig_dir)
             out_path = os.path.join(output_dir, filename)
             os.makedirs(os.path.dirname(out_path), exist_ok=True)
             
-            apply_canny_with_mask(gray_path, os.path.join(mask_dir, filename), out_path)
+            apply_canny_with_mask(orig_path, os.path.join(mask_dir, filename), out_path)
         print(f"Hoàn tất: Lưu {len(image_paths)} ảnh vào '{output_dir}'")

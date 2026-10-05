@@ -40,7 +40,7 @@ def main():
         
     print("===================================")
     print(f"[HOÀN TẤT] Tổng thời gian: {time.time() - total_start:.2f}s.")
-    print("Kết quả lưu tại: output/6_rotated_rects_output/\n")
+    print("Kết quả lưu tại: output/5_rotated_rects_output/\n")
 
 if __name__ == "__main__":
     main()

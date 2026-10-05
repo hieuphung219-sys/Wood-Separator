@@ -3,18 +3,14 @@ import numpy as np
 import os
 import glob
 
-def separate_planks_by_edges(mask_path, orig_image_path, output_path):
-    """Cắt rời các thanh gỗ dính liền trên mask bằng đường biên Canny."""
-    if not os.path.exists(mask_path) or not os.path.exists(orig_image_path):
-        print("Lỗi: Thiếu file đầu vào (Mask hoặc Ảnh gốc).")
+def separate_planks_by_edges(mask_path, edges_path, output_path):
+    """Cắt rời các thanh gỗ dính liền trên mask bằng đường biên Canny đã xử lý."""
+    if not os.path.exists(mask_path) or not os.path.exists(edges_path):
+        print("Lỗi: Thiếu file đầu vào (Mask hoặc Canny Edges).")
         return
 
     mask = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE)
-    orig = cv2.imread(orig_image_path)
-    gray = cv2.cvtColor(orig, cv2.COLOR_BGR2GRAY)
-    
-    # Lấy đường viền (vết nứt)
-    edges = cv2.Canny(gray, 50, 150)
+    edges = cv2.imread(edges_path, cv2.IMREAD_GRAYSCALE)
     
     # Mở rộng vết nứt thành lưỡi cắt dày
     edges_dilated = cv2.dilate(edges, np.ones((3, 3), np.uint8), iterations=1)
@@ -27,8 +23,8 @@ def separate_planks_by_edges(mask_path, orig_image_path, output_path):
 
 if __name__ == "__main__":
     mask_dir = 'output/2_hsv_mask_output'
-    orig_dir = 'data'
-    output_dir = 'output/5_separated_planks_output'
+    edges_dir = 'output/3_canny_output'
+    output_dir = 'output/4_separated_planks_output'
     os.makedirs(output_dir, exist_ok=True)
     
     image_paths = glob.glob(os.path.join(mask_dir, '**', '*.bmp'), recursive=True)
@@ -42,5 +38,5 @@ if __name__ == "__main__":
             out_path = os.path.join(output_dir, filename)
             os.makedirs(os.path.dirname(out_path), exist_ok=True)
             
-            separate_planks_by_edges(mask_path, os.path.join(orig_dir, filename), out_path)
+            separate_planks_by_edges(mask_path, os.path.join(edges_dir, filename), out_path)
         print(f"Hoàn tất: Lưu {len(image_paths)} ảnh vào '{output_dir}'")
