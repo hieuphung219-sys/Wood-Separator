@@ -16,7 +16,7 @@ Hệ thống thực hiện xử lý ảnh theo các bước tuần tự như sau
 1. **Gaussian Blur** (`src/gaussian_blur.py`): Làm mờ ảnh để khử nhiễu (noise) trước khi phân tích.
 2. **HSV Color Masking** (`src/hsv_color_mask.py`): Nhị phân hóa ảnh bằng phương pháp lọc dải màu HSV (Vàng - Nâu) để tách biệt các thanh gỗ khỏi phông nền.
 3. **Canny Edges** (`src/canny_edges.py`): Phát hiện biên cạnh (edges) của gỗ bằng thuật toán Canny.
-4. **Morphology & Hough Lines** (`src/morph_split.py` & `src/hough_lines.py`): Sử dụng các phép toán hình thái học kết hợp thuật toán biến đổi Hough để phân tách các thanh gỗ bị dính liền nhau.
+4. **Mask Slicing (Canny Edges)** (`src/morph_split.py`): Sử dụng đường viền (edges) kết hợp các phép toán hình thái học (morphology) để phân tách các thanh gỗ bị dính liền nhau.
 5. **Bounding Boxes** (`src/draw_rotated_rects.py`): Tìm viền (contours) và vẽ các hình chữ nhật có góc xoay phù hợp để bao quanh từng thanh gỗ được tách ra.
 
 ## Hướng dẫn cài đặt & sử dụng

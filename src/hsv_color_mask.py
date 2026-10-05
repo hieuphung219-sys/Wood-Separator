@@ -23,7 +23,7 @@ def hsv_color_mask(blurred_color_path, output_path):
     hsv = cv2.cvtColor(img_color, cv2.COLOR_BGR2HSV)
 
     # Lọc dải màu Gỗ (Vàng - Nâu) chặt chẽ hơn để loại bỏ nhiễu nền
-    lower_wood = np.array([10, 50, 50])
+    lower_wood = np.array([9, 50, 50])
     upper_wood = np.array([30, 255, 255])
     
     mask = cv2.inRange(hsv, lower_wood, upper_wood)

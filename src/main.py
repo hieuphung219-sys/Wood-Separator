@@ -28,7 +28,7 @@ def main():
         "src/gaussian_blur.py",
         "src/hsv_color_mask.py",
         "src/canny_edges.py",
-        "src/morph_split.py",      # Lưu ý: morph_split.py tự động gọi hough_lines.py bên trong
+        "src/morph_split.py",      # Sử dụng Canny edges để cắt mask (Canny Slicing)
         "src/draw_rotated_rects.py"
     ]
     
