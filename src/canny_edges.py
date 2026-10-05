@@ -39,7 +39,7 @@ if __name__ == "__main__":
     import glob
     
     gray_dir = 'output/1_gaussian_blur_output'
-    mask_dir = 'output/2_otsu_output'
+    mask_dir = 'output/2_hsv_mask_output'
     output_dir = 'output/3_canny_output'
     
     os.makedirs(output_dir, exist_ok=True)

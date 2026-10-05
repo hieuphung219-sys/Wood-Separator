@@ -46,7 +46,7 @@ def hsv_color_mask(blurred_color_path, output_path):
 
 if __name__ == "__main__":
     input_dir = 'output/1_gaussian_blur_output'
-    output_dir = 'output/2_otsu_output' # Vẫn giữ tên thư mục để không phá vỡ pipeline
+    output_dir = 'output/2_hsv_mask_output'
 
     os.makedirs(output_dir, exist_ok=True)
 

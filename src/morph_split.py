@@ -41,7 +41,7 @@ def separate_planks_by_edges(mask_path, orig_image_path, output_path):
 
 
 if __name__ == "__main__":
-    mask_dir = 'output/2_otsu_output'
+    mask_dir = 'output/2_hsv_mask_output'
     orig_dir = 'data'
     output_dir = 'output/5_separated_planks_output'
     

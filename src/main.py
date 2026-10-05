@@ -26,7 +26,7 @@ def main():
     # Danh sách các bước trong pipeline xử lý ảnh theo đúng thứ tự
     pipeline_steps = [
         "src/gaussian_blur.py",
-        "src/otsu_threshold.py",
+        "src/hsv_color_mask.py",
         "src/canny_edges.py",
         "src/morph_split.py",      # Lưu ý: morph_split.py tự động gọi hough_lines.py bên trong
         "src/draw_rotated_rects.py"
